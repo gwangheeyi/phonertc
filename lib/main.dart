@@ -9,7 +9,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'WebRTC Minimal',
+      title: 'Video Phone',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.indigo),
       home: const HomePage(),
@@ -31,7 +31,7 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('WebRTC Minimal')),
+      appBar: AppBar(title: const Text('Video Phone')),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -54,42 +54,26 @@ class _HomePageState extends State<HomePage> {
               ),
             ),
             const SizedBox(height: 16),
-            Row(
-              children: [
-                Expanded(
-                  child: FilledButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => PublisherPage(
-                            wsUrl: _ws.text.trim(),
-                            roomId: _room.text.trim(),
-                          ),
-                        ),
-                      );
-                    },
-                    child: const Text('📷 Publisher'),
-                  ),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => PublisherPage(
+                        wsUrl: _ws.text.trim(),
+                        roomId: _room.text.trim(),
+                      ),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.videocam),
+                label: const Text('Start Video Call'),
+                style: FilledButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => ViewerPage(
-                            wsUrl: _ws.text.trim(),
-                            roomId: _room.text.trim(),
-                          ),
-                        ),
-                      );
-                    },
-                    child: const Text('📺 Viewer'),
-                  ),
-                ),
-              ],
+              ),
             ),
           ],
         ),

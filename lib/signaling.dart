@@ -48,9 +48,9 @@ class Signaling {
 
     if (isPublisher) {
       final constraints = {
-        'audio': false,
+        'audio': true,
         'video': {
-          'facingMode': 'environment',
+          'facingMode': 'user',
           'width': {'ideal': 640},
           'height': {'ideal': 480},
           'frameRate': {'ideal': 15},
@@ -94,6 +94,7 @@ class Signaling {
   }
 
   void _send(Map<String, dynamic> m) => _ch?.sink.add(jsonEncode(m));
+  void sendMessage(Map<String, dynamic> m) => _send(m);
 
   Future<void> dispose() async {
     try {
